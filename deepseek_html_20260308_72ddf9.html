@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nagad Info Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Nagad Info Checker</h1>
+            <a href="{{ url_for('index') }}" class="back-btn">← Back to Menu</a>
+        </div>
+
+        <div class="checker-form">
+            <form method="POST" action="{{ url_for('check_user') }}" id="checkUserForm">
+                <div class="form-group">
+                    <label for="phone_number">Enter Phone Number:</label>
+                    <input type="text" 
+                           id="phone_number" 
+                           name="phone_number" 
+                           placeholder="e.g., 017XXXXXXXX" 
+                           value="{{ phone if phone else '' }}"
+                           required>
+                </div>
+                <button type="submit" class="btn-primary">Check Info</button>
+            </form>
+        </div>
+
+        {% if error %}
+        <div class="error-message">
+            <h3>Error:</h3>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+
+        {% if user_info %}
+        <div class="user-info">
+            <h2>User Information</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-label">Name:</span>
+                    <span class="info-value">{{ user_info.name }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">User ID:</span>
+                    <span class="info-value">{{ user_info.userId }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Status:</span>
+                    <span class="info-value status-{{ user_info.status|lower }}">{{ user_info.status }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Phone:</span>
+                    <span class="info-value">{{ user_info.msisdn }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Email:</span>
+                    <span class="info-value">{{ user_info.email }}</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Date of Birth:</span>
+                    <span class="info-value">{{ user_info.dateOfBirth }}</span>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="loading-spinner" id="loadingSpinner">
+            <div class="spinner"></div>
+            <p>Checking user information...</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

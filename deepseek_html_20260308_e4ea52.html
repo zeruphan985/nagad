@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nagad Ban Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Nagad Ban Tool</h1>
+            <a href="{{ url_for('index') }}" class="back-btn">← Back to Menu</a>
+        </div>
+
+        <div class="warning-box">
+            <h3>⚠️ Warning</h3>
+            <p>This tool sends multiple requests to the server. Use responsibly and only on your own accounts.</p>
+        </div>
+
+        {% if not ban_started %}
+        <div class="ban-form">
+            <form method="POST" action="{{ url_for('ban_page') }}" id="banForm">
+                <div class="form-group">
+                    <label for="phone_number">Enter Phone Number:</label>
+                    <input type="text" 
+                           id="phone_number" 
+                           name="phone_number" 
+                           placeholder="e.g., 017XXXXXXXX" 
+                           required>
+                </div>
+                <button type="submit" class="btn-danger">Start Ban Process</button>
+            </form>
+        </div>
+        {% endif %}
+
+        {% if ban_started %}
+        <div class="ban-progress" id="banProgress" data-session-id="{{ session_id }}">
+            <h2>Ban Process Started for: {{ phone }}</h2>
+            
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%">0%</div>
+            </div>
+            
+            <div class="status-info">
+                <p><strong>Status:</strong> <span id="statusText">Starting...</span></p>
+                <p><strong>Requests Sent:</strong> <span id="requestsSent">0</span>/10</p>
+            </div>
+            
+            <div class="responses" id="responses">
+                <h3>Request Responses:</h3>
+                <div id="responsesList"></div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error-message">
+            <h3>Error:</h3>
+            <p>{{ error }}</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nagad Web Tool</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="banner">
+            <pre>
+ _   _    _    ____    _    ____  
+| \ | |  / \  / ___|  / \  |  _ \ 
+|  \| | / _ \| |  _  / _ \ | | | |
+| |\  |/ ___ \ |_| |/ ___ \| |_| |
+|_| \_/_/   \_\____/_/   \_\____/ 
+            </pre>
+            <div class="banner-subtitle">Web Tool Version</div>
+        </div>
+
+        <div class="menu">
+            <h2>Select an Option</h2>
+            <div class="menu-options">
+                <a href="{{ url_for('check_user') }}" class="menu-item">
+                    <div class="menu-icon">🔍</div>
+                    <div class="menu-title">Nagad Info Checker</div>
+                    <div class="menu-desc">Check user information by phone number</div>
+                </a>
+                
+                <a href="{{ url_for('ban_page') }}" class="menu-item">
+                    <div class="menu-icon">⚠️</div>
+                    <div class="menu-title">Nagad Ban</div>
+                    <div class="menu-desc">Send multiple requests (Use responsibly)</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2024 Nagad Web Tool - For Educational Purposes Only</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
